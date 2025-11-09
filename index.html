@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Music Collection</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="container">
+    <header class="heading">
+      <h1>🎶 Music Collection 🎶</h1>
+    </header>
+
+    <main class="content">
+      <p>
+        Welcome to the Music Collection! Explore and enjoy your favorite tracks from our playlist below.
+      </p>
+      <div class="music-card">
+        <h2>Pokémon Theme Song</h2>
+        <audio controls>
+          <source src="Pokémon Theme Song.mp3" type="audio/mpeg" />
+        </audio>
+      </div>
+      <div class="music-card">
+        <h2>Pokémon Hindi Theme Song</h2>
+        <audio controls>
+          <source src="Pokémon Hindi Theme Song.mp3" type="audio/mpeg" />
+        </audio>
+      </div>
+      <div class="music-card">
+        <h2>Fairytale Song</h2>
+        <audio controls>
+          <source src="Fairytale.mp3" type="audio/mpeg" />
+        </audio>
+      </div>
+    </main>
+
+    <script>
+        // --- Allow only one audio to play at a time ---
+        const audios = document.querySelectorAll("audio");
+        audios.forEach(audio => {
+        audio.addEventListener("play", () => {
+            audios.forEach(other => {
+            if (other !== audio) other.pause();
+            });
+        });
+        });
+    </script>
+
+
+    <footer class="footer">
+      <p>&copy; 2024 Music Collection. All rights reserved.</p>
+    </footer>
+  </div>
+</body>
+</html>
